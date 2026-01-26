@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  mongodb:
+    uri: mongodb://localhost:27017/college_predictor
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  datasource:
+    url: jdbc:h2:mem:collegesearchdb;DB_CLOSE_DELAY=-1;MODE=LEGACY
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jackson:
+    serialization:
+      indent-output: true
+  app:
+    jwt:
+      secret: "replace-with-a-strong-secret-key-32b-min-length"
+      expirationMillis: 86400000
+
+logging:
+  level:
+    '[org.springframework.security]': INFO
