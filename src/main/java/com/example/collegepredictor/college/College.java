@@ -14,8 +14,11 @@ public class College {
   @Id
   private String id;
   private String name;
-  private String city;
-  private String state;
-  private Double avgCutoff;
-  private String stream;
+  private String course;
+  private String quota;
+  private String category;
+  private String gender;
+  private String examType;
+  private Integer openingRank;
+  private Integer closingRank;
 }

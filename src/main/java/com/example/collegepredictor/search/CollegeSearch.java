@@ -13,10 +13,12 @@ public class CollegeSearch {
 
   @Column(nullable = false)
   private String mongoId;
-
   private String name;
-  private String city;
-  private String state;
-  private String stream;
-  private Double avgCutoff;
+  private String course;
+  private String quota;
+  private String category;
+  private String gender;
+  private String examType;
+  private Integer openingRank;
+  private Integer closingRank;
 }

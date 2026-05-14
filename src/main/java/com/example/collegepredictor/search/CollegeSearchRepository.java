@@ -8,9 +8,10 @@ public interface CollegeSearchRepository extends JpaRepository<CollegeSearch, Lo
   @Query("""
     SELECT c FROM CollegeSearch c
     WHERE LOWER(c.name) LIKE LOWER(CONCAT('%', :q, '%'))
-       OR LOWER(c.city) LIKE LOWER(CONCAT('%', :q, '%'))
-       OR LOWER(c.state) LIKE LOWER(CONCAT('%', :q, '%'))
-       OR LOWER(c.stream) LIKE LOWER(CONCAT('%', :q, '%'))
+       OR LOWER(c.course) LIKE LOWER(CONCAT('%', :q, '%'))
+       OR LOWER(c.quota) LIKE LOWER(CONCAT('%', :q, '%'))
+       OR LOWER(c.gender) LIKE LOWER(CONCAT('%', :q, '%'))
+       OR LOWER(c.examType) LIKE LOWER(CONCAT('%', :q, '%'))
   """)
   List<CollegeSearch> search(String q);
 }

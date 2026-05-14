@@ -33,6 +33,7 @@ public class SecurityConfig {
     http.authorizeHttpRequests(auth -> auth
         .requestMatchers("/api/auth/**", "/h2-console/**").permitAll()
         .requestMatchers(HttpMethod.GET, "/api/colleges/**", "/api/search/**").permitAll()
+        .requestMatchers(HttpMethod.POST, "/api/colleges/predict").permitAll()
         .anyRequest().authenticated()
     );
     http.headers(h -> h.frameOptions(f -> f.disable()));
@@ -43,7 +44,7 @@ public class SecurityConfig {
   @Bean
   public CorsConfigurationSource corsConfigurationSource() {
     CorsConfiguration cfg = new CorsConfiguration();
-    cfg.setAllowedOrigins(List.of("http://localhost:5173"));
+    cfg.setAllowedOrigins(List.of("*"));
     cfg.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));
     cfg.setAllowedHeaders(List.of("Authorization","Content-Type"));
     cfg.setAllowCredentials(true);

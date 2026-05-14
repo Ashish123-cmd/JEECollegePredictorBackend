@@ -3,7 +3,8 @@ server:
 
 spring:
   mongodb:
-    uri: mongodb://localhost:27017/college_predictor
+    uri: ${MONGODB_URI:mongodb://localhost:27017/college_predictor}
+
   jpa:
     hibernate:
       ddl-auto: update
@@ -24,9 +25,4 @@ spring:
       indent-output: true
   app:
     jwt:
-      secret: "replace-with-a-strong-secret-key-32b-min-length"
-      expirationMillis: 86400000
-
-logging:
-  level:
-    '[org.springframework.security]': INFO
+      secret: ${JWT_SECRET:4b9890adac30c0cdc8b27b2f3f40deff}

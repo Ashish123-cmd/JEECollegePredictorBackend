@@ -28,10 +28,13 @@ public class SearchSyncService {
     CollegeSearch s = new CollegeSearch();
     s.setMongoId(c.getId());
     s.setName(c.getName());
-    s.setCity(c.getCity());
-    s.setState(c.getState());
-    s.setStream(c.getStream());
-    s.setAvgCutoff(c.getAvgCutoff());
+    s.setCourse(c.getCourse());
+    s.setQuota(c.getQuota());
+    s.setCategory(c.getCategory());
+    s.setGender(c.getGender());
+    s.setExamType(c.getExamType());
+    s.setOpeningRank(c.getOpeningRank());
+    s.setClosingRank(c.getClosingRank());
     h2Repo.save(s);
   }
 

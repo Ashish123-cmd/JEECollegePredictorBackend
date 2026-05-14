@@ -12,9 +12,9 @@ public class DataSeeder {
   CommandLineRunner seed(CollegeRepository repo) {
     return args -> {
       if (repo.count() == 0) {
-        repo.save(new College(null, "Tech University", "Boston", "MA", 92.5, "CS"));
-        repo.save(new College(null, "Lakeside Institute", "Chicago", "IL", 88.0, "ECE"));
-        repo.save(new College(null, "Coastal College", "San Diego", "CA", 85.0, "ME"));
+        repo.save(new College(null, "IIT Bombay", "Computer Science", "General", "General", "Co-ed", "JEE Main", 1, 10));
+        repo.save(new College(null, "IIT Delhi", "Electrical Engineering", "OBC", "OBC", "Co-ed", "JEE Advanced", 11, 20));
+        repo.save(new College(null, "IIT Madras", "Mechanical Engineering", "SC", "SC", "Co-ed", "JEE Main", 21, 30));
       }
     };
   }
